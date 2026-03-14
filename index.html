@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title> QUÁCH NGUYỄN DUY Ý - Video Editor Portfolio</title>
+  <meta name="description" content="Portfolio của [QUÁCH NGUYỄN DUY Ý] - Video Editor, Sound Editor, motion graphics, social media content."/>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  
+  <style>
+    :root {
+      --bg: #0f0f0f;
+      --text: #fcfadf;
+      --accent: #0464bd;
+      --card: #232222;
+      --border: #333;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      background: rgba(15,15,15,0.9);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+      padding: 1rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    nav a {
+      margin-left: 2rem;
+      font-weight: 500;
+    }
+    
+    .hero {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 5%;
+      background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1557683316-973673baf926?auto=format&fit=crop&q=80') center/cover;
+    }
+    .hero h1 {
+      font-size: 4.5rem;
+      margin-bottom: 1rem;
+      color: white;
+    }
+    .hero p {
+      font-size: 1.5rem;
+      max-width: 700px;
+      margin-bottom: 2rem;
+    }
+    .btn {
+      background: var(--accent);
+      color: black;
+      padding: 1rem 2.5rem;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 30px rgba(0,255,157,0.5);
+    }
+    
+    section {
+      padding: 8rem 5%;
+    }
+    h2 {
+      font-size: 3rem;
+      text-align: center;
+      margin-bottom: 4rem;
+      color: var(--accent);
+    }
+    
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .project-card {
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.4s;
+      cursor: pointer;
+    }
+    .project-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(0,255,157,0.15);
+    }
+    .project-thumbnail {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+    .project-info {
+      padding: 1.5rem;
+    }
+    .project-info h3 {
+      font-size: 1.6rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.95);
+      justify-content: center;
+      align-items: center;
+    }
+    .modal-content {
+      width: 90%; max-width: 1200px;
+      background: #111;
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+    .close {
+      position: absolute;
+      top: 15px; right: 30px;
+      font-size: 2.5rem;
+      color: white;
+      cursor: pointer;
+    }
+    
+    footer {
+      text-align: center;
+      padding: 3rem;
+      background: #000;
+      border-top: 1px solid var(--border);
+    }
+    
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 3rem; }
+      .projects-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header / Navigation -->
+  <header>
+    <h2 style="font-size:1.8rem; color:var(--accent);">QUÁCH NGUYỄN DUY Ý</h2>
+    <nav>
+      <a href="#about">Giới Thiệu</a>
+      <a href="#works">Công Việc & Sản Phẩm</a>
+      <a href="#contact">Liên Lạc</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <h1>QUÁCH NGUYỄN DUY Ý<br><span style="font-size:2.5rem; color:var(--accent);">Video Editor & Motion Designer</span></h1>
+    <p><!-- ĐIỀN VÀO ĐÂY --> Tôi là một Video Editor luôn đưa ra mục tiêu cho công việc, cố gắng đạt được kết quả tốt. Luôn tìm cách học hỏi nâng cao kiến thức mong muốn đóng góp thiệt nhiều cho chất lượng công việc của công ty.</p>
+    <a href="#works" class="btn">Sản Phẩm Của Tôi</a>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <h2> Giới Thiệu Về Tôi</h2>
+    <div style="max-width:900px; margin:0 auto; text-align:center;">
+      <img src="https://i.postimg.cc/MTJP1QCL/IMG-7197.jpg" alt="My Photo" style="border-radius:50%; object-fit: cover; margin-bottom:2rem; border:3px solid var(--accent);">
+      <p style="font-size:1.3rem; margin-bottom:1.5rem;">
+        <!-- ĐIỀN VÀO ĐÂY --> Xin chào! Tôi là QUÁCH NGUYỄN DUY Ý ,Tôi sinh ngày 29/01/1996, Với 4 năm kinh nghiệm. Tôi chuyên về các video phóng sự, trailer, short video, color grading, motion graphics, sound editor và quảng cáo / phim ngắn. Tools tôi dùng: Premiere Pro, After Effects, DaVinci Resolve, Adobe Audition, Adobe Photoshop...
+      </p>
+      <div style="display:flex; justify-content:center; gap:2rem; flex-wrap:wrap; margin:2rem 0;">
+        <!-- Skills icons hoặc text -->
+        <span style="background:#632dd7de; padding:0.8rem 1.5rem; border-radius:50px;">Premiere Pro</span>
+        <span style="background:#301447; padding:0.8rem 1.5rem; border-radius:50px;">After Effects</span>
+        <span style="background:#102318; padding:0.8rem 1.5rem; border-radius:50px;">DaVinci Resolve</span>
+        <span style="background:#2f615a; padding:0.8rem 1.5rem; border-radius:50px;">Adobe Audition</span>
+        <!-- Thêm skill khác -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Works / Projects -->
+  <section id="works">
+    <h2>Sản Phẩm Nổi Bật</h2>
+    <div class="projects-grid">
+      
+      <!-- Project 1 - Duplicate block này cho mỗi project -->
+      <div class="project-card" onclick="openModal('modal1')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube Logo" width="60" height="60" style="border-radius: 50%;">
+        <div class="project-info">
+          <h3><!-- ĐIỀN VÀO ĐÂY --> Traveling In Vietnam <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/FUsNpLzk8h4?si=GkltMK3supKTfN_4" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <p><!-- ĐIỀN VÀO ĐÂY --> CINEMATIC TRAVEL STORYTELLING / Freelance Jobs
+        </div>
+      </div>
+
+      <!-- Project 1 - Duplicate block này cho mỗi project -->
+      <div class="project-card" onclick="openModal('modal1')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube Logo" width="60" height="60" style="border-radius: 50%;">
+        <div class="project-info">
+          <h3><!-- ĐIỀN VÀO ĐÂY --> Animation Relax Music <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/0yM_JN7d6wM?si=yzF_AYFAUWE4jKQj" title="YouTube video player" frameborder="0" autoplay="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></h3>
+          <p><!-- ĐIỀN VÀO ĐÂY --> VIDEO ANIMATION RELAX MUSIC / FOREST MUSIC COMPANY 2024 / 1:42:13
+        </div>
+      </div>
+
+      <!-- Project 2 -->
+      <div class="project-card" onclick="openModal('modal2')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook Logo" width="60" height="60" style="border-radius: 50%;">
+        <div class="project-info">
+          <h3><!-- ĐIỀN VÀO ĐÂY --> Master Carpet Cleaning ASML <iframe src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F906344798389439%2F&show_text=false&width=267&t=0" width="267" height="476" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen="true"></iframe></h3>
+          <p><!-- ĐIỀN VÀO ĐÂY --> Social Media Reel / T- STUDIO 2024 / 0:52 
+        </div>
+       </div>
+
+      <!--roject 3 -->
+      <div class="project-card" onclick="openModal('modal2')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube Logo" width="60" height="60" style="border-radius: 50%;">
+          <h3><!-- ĐIỀN VÀO ĐÂY --> The Sound of Inner Peace 29 <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/R9FNnyCBun8?si=zcH6HZyljliHp9Jm" title="YouTube video player" frameborder="0" autoplay="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></iframe></h3>
+          <p><!-- ĐIỀN VÀO ĐÂY --> Peaceful Sound Meditation / FOREST MUSIC COMPANY 2024 / 12:00:00 
+        </div>
+       </div>
+       
+      <!--roject 4 -->
+      <div class="project-card" onclick="openModal('modal2')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube Logo" width="60" height="60" style="border-radius: 50%;">
+          <h3><!-- ĐIỀN VÀO ĐÂY --> XIN CHÀO BÁC TÀI <iframe width="560" height="315" src="https://www.youtube.com/embed/videoseries?si=JjlN0NQcxi141mSz&amp;list=PLMB5LNmxikEoHBw2khunjH6UdgPFatyp2" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <p><!-- ĐIỀN VÀO ĐÂY --> Danh Sách Phát / DATFILM - 2018 / tổng cộng 36 tập
+        </div>
+       </div>
+
+      <!--roject 5 -->
+      <div class="project-card" onclick="openModal('modal2')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube Logo" width="60" height="60" style="border-radius: 50%;">
+        <div class="project-info">
+          <h3><!-- ĐIỀN VÀO ĐÂY --> Sleep Girl  <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/-8TnAJcV8Cc?si=VdUzL2uXkm3Tlhit" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <p><!-- ĐIỀN VÀO ĐÂY --> / FOREST MUSIC COMPANY 2025 / 00:30 
+        </div>
+       </div>
+      
+      <!--roject 6 -->
+      <div class="project-card" onclick="openModal('modal2')">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/09/YouTube_full-color_icon_%282017%29.svg" alt="YouTube Logo" width="60" height="60" style="border-radius: 50%;">
+        <div class="project-info">
+          <h3><!-- ĐIỀN VÀO ĐÂY --> Location Outdoor  <iframe width="560" height="315" src="https://www.youtube-nocookie.com/embed/xzhnpCakHqQ?si=G_1KO1KwepiF5MNY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+          <p><!-- ĐIỀN VÀO ĐÂY --> / FOREST MUSIC COMPANY 2025 / 00:30 
+        </div>
+       </div>
+
+      <!-- Thêm project khác tương tự -->
+
+    </div>
+  </section>
+
+  <!-- Modals cho từng project (ẩn đi, hiện khi click) -->
+  <div id="modal1" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('modal1')">&times;</span>
+      <iframe width="100%" height="600" src="https://www.youtube.com/embed/R9FNnyCBun8&t?autoplay=1&mute=1" frameborder="0" allowfullscreen></iframe>
+      <div style="padding:2rem;">
+        <h2><!-- ĐIỀN VÀO ĐÂY --> Animation Relax Music</h2>
+        <p><!-- ĐIỀN VÀO ĐÂY --> Video được dùng bằng phần mềm Adobe After Affects [Chuyển động] và Adobe Audition [âm thanh]</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Duplicate modal cho project khác, thay id modal2, src video khác -->
+
+   
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Liên Lạc Với Tôi</h2>
+    <div style="text-align:center; max-width:600px; margin:0 auto;">
+      <p style="font-size:1.4rem; margin-bottom:2rem;">
+        Luôn sẵn sàng với công việc Freelance và Full-time.<br>
+      <img src="https://www.google.com/gmail/about/static-2.0/images/logo-gmail.png" alt="Gmail Logo" width="30" height="30" style="border-radius: 50%;"> : <!-- ĐIỀN VÀO ĐÂY --> duyyfc@gmail.com<br>
+      <img src="https://telegram.org/img/t_logo.png"alt="Telegram Logo" width="30" height="30" style="border-radius: 50%;">/<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="Whatsapp Logo" width="30" height="30" style="border-radius: 50%;">/<img src="https://upload.wikimedia.org/wikipedia/commons/9/91/Icon_of_Zalo.svg"alt="zalo Logo" width="30" height="30" style="border-radius: 50%;"> : <!-- ĐIỀN VÀO ĐÂY --> <a href="tel:0968977885">0968977885</a><br>
+      <img src="https://upload.wikimedia.org/wikipedia/commons/5/51/Facebook_f_logo_%282019%29.svg" alt="Facebook Logo" width="30" height="30" style="border-radius: 50%;"> : <!-- ĐIỀN VÀO ĐÂY --> <a href="https://www.facebook.com/QNgDuyY" target="_blank">Quách Nguyễn Duy Ý</a> <br>
+      <img src="https://www.google.com/drive/static/images/drive/logo-drive.png" alt=" Drive Logo" width="30" height="30" style="border-radius: 50%;"> : <!-- ĐIỀN VÀO ĐÂY --> <a href="https://drive.google.com/file/d/1EvAMwUaVNF3fJcNrwbwI6CGJyFntK18i/view?usp=sharing" target="_blank"> XEM THÊM VỀ CV</a> <br>
+
+    </p>
+      <a href="mailto:duyyfc@gmail.com" class="btn">Liên Lạc Ngay</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 QUÁCH NGUYỄN DUY Ý® All rights reserved.</p>
+  </footer>
+
+  <script>
+    function openModal(modalId) {
+      document.getElementById(modalId).style.display = "flex";
+    }
+    function closeModal(modalId) {
+      document.getElementById(modalId).style.display = "none";
+    }
+    // Đóng modal khi click bên ngoài
+    window.onclick = function(event) {
+      if (event.target.classList.contains('modal')) {
+        event.target.style.display = "none";
+      }
+    }
+  </script>
+</body>
+</html>
